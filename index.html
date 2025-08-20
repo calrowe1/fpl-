@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premier Fantasy League</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      background: #0044cc;
+      color: white;
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 24px;
+    }
+    .container {
+      margin: 20px;
+      max-width: 800px;
+      width: 100%;
+    }
+    .week {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .week h3 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Premier Fantasy League
+  </header>
+
+  <div class="container" id="weeks-container">
+    <!-- Gameweeks will be generated here -->
+  </div>
+
+  <script>
+    const container = document.getElementById('weeks-container');
+    for (let i = 1; i <= 38; i++) {
+      const weekDiv = document.createElement('div');
+      weekDiv.classList.add('week');
+      weekDiv.innerHTML = `
+        <h3>Gameweek ${i}</h3>
+        <label>Winner:</label>
+        <input type="text" placeholder="Enter winner">
+        <label>Forfeit:</label>
+        <input type="text" placeholder="Enter forfeit">
+      `;
+      container.appendChild(weekDiv);
+    }
+  </script>
+</body>
+</html>
